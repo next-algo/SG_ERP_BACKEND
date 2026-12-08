@@ -1,0 +1,71 @@
+﻿namespace ERP.Repository.OldModel
+{
+    public class Detail
+    {
+        public int Id { get; set; }
+        public string? ttrnnum { get; set; }
+        public string? tloccod { get; set; }
+        public DateTime? ttrndat { get; set; }
+        public string? ttrnyer { get; set; }
+        public string? ttrntyp { get; set; }
+        public string? tacccod { get; set; }
+        public string? trefcod { get; set; }
+        public string? ttrndsc { get; set; }
+        public double? tdbtamt { get; set; }
+        public double? tcrtamt { get; set; }
+        public string? titmcod { get; set; }
+        public string? titmcod1 { get; set; }
+        public int? titmqnt { get; set; }
+        public int? tpurrat { get; set; }
+        public int? tsalrat { get; set; }
+        public int? tmanrat { get; set; }
+        public int? tfixrat { get; set; }
+        public int? tactrat { get; set; }
+        public double? trtlrat { get; set; }
+        public int? tavgrat { get; set; }
+        public string? tempcod { get; set; }
+        public double? thlfrat { get; set; }
+        public int? tgrprat { get; set; }
+        public double? tlckrat { get; set; }
+        public string? tclrcod { get; set; }
+        public string? tstrcod { get; set; }
+        public string? tchqnum { get; set; }
+        public DateTime? tchqdat { get; set; }
+        public int? tempday { get; set; }
+        public int? tempsal { get; set; }
+        public string? tordnum { get; set; }
+        public string? ttrnsts { get; set; }
+        public double? tcshcom { get; set; }
+        public double? tfixcom { get; set; }
+        public double? ttaxprc { get; set; }
+        public string? tinscod { get; set; }
+        public int? tinsamt { get; set; }
+        public int? tinsqnt { get; set; }
+        public string? ttrntim { get; set; }
+        public string? trctnum { get; set; }
+        public int? tcomamt { get; set; }
+        public int? tinsrat { get; set; }
+        public string? titmser { get; set; }
+        public DateTime? torddat { get; set; }
+        public string? tamtser { get; set; }
+        public string? tqntser { get; set; }
+        public int? trntamt { get; set; }
+        public int? ttaxamt { get; set; }
+        public int? tdisamt { get; set; }
+        public int? tfurtax { get; set; }
+        public int? tinctax { get; set; }
+        public int? twebrat { get; set; }
+        public int? tincamt { get; set; }
+        public int? tovrtim { get; set; }
+        public int? tgrsamt { get; set; }
+        public int? tlonded { get; set; }
+        public int? tnetamt { get; set; }
+        public int? tadvamt { get; set; }
+        public int? teobamt { get; set; }
+        public string? tnicnum { get; set; }
+        public string? tbnkacc { get; set; }
+        public string? taccttl { get; set; }
+        public int? tstrrat { get; set; }
+        public string? tloccod1 { get; set; }
+    }
+}

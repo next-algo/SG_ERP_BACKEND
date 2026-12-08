@@ -1,0 +1,142 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="LC_ERP.Repository.Branch">
+    <Position X="4.5" Y="5.25" Width="1.5" />
+    <InheritanceLine Type="LC_ERP.Repository.BaseEntity" ManuallyRouted="true" FixedToPoint="true">
+      <Path>
+        <Point X="7.25" Y="5.123" />
+        <Point X="7.25" Y="6" />
+        <Point X="6" Y="6" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AAAAAABAAAAgAAAAAAAgAAQAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Model\Domain\Branch.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LC_ERP.Repository.User">
+    <Position X="16.5" Y="1" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>RAQQCEAEAIQAAIAElAAAAAAAIAAAAAAAAAAwCAQBABk=</HashCode>
+      <FileName>Model\Identity\User.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LC_ERP.Repository.BaseEntity">
+    <Position X="6.5" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAAACAAEAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAE=</HashCode>
+      <FileName>Model\Domain\BaseEntity.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Microsoft.AspNetCore.Identity.IdentityUser">
+    <Position X="13.75" Y="0.75" Width="1.5" />
+    <TypeIdentifier />
+  </Class>
+  <Class Name="LC_ERP.Repository.Model.Domain.Employee" Collapsed="true">
+    <Position X="4.5" Y="7.75" Width="1.5" />
+    <InheritanceLine Type="LC_ERP.Repository.BaseEntity" FixedToPoint="true">
+      <Path>
+        <Point X="7.25" Y="5.123" />
+        <Point X="7.25" Y="8.125" />
+        <Point X="6" Y="8.125" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAgAAQAAAAAAAAAAAAQBAAAAAA=</HashCode>
+      <FileName>Model\Domain\Employee.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Company" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="LC_ERP.Repository.Alert">
+    <Position X="0.5" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>QAACQAAEAAAAAAAAAIABAQAAAAgAAAAAACABIAAAAAA=</HashCode>
+      <FileName>Model\Domain\Alert.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LC_ERP.Repository.Model.Domain.Detail">
+    <Position X="0.75" Y="4" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAACAAABAAAAAAAAAAAAEACEAAAIAAABAAAQhIABAAA=</HashCode>
+      <FileName>Model\Domain\Detail.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Company" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="LC_ERP.Repository.Capacity">
+    <Position X="2.5" Y="2.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Model\Domain\Capacity.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LC_ERP.Repository.Category">
+    <Position X="2.5" Y="0.75" Width="1.5" />
+    <InheritanceLine Type="LC_ERP.Repository.BaseEntity" ManuallyRouted="true" FixedFromPoint="true">
+      <Path>
+        <Point X="6.5" Y="3.438" />
+        <Point X="5.355" Y="3.438" />
+        <Point X="5.355" Y="1.559" />
+        <Point X="4" Y="1.559" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AAAAAABAAAAgAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Model\Domain\Category.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LC_ERP.Repository.Company">
+    <Position X="5.5" Y="0.5" Width="1.5" />
+    <InheritanceLine Type="LC_ERP.Repository.BaseEntity" ManuallyRouted="true" FixedFromPoint="true">
+      <Path>
+        <Point X="6.75" Y="3.25" />
+        <Point X="6.75" Y="2.492" />
+        <Point X="6.25" Y="2.492" />
+        <Point X="6.25" Y="2.117" />
+      </Path>
+    </InheritanceLine>
+    <TypeIdentifier>
+      <HashCode>AAAAAABAAAAgAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Model\Domain\Company.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LC_ERP.Repository.Item">
+    <Position X="12.25" Y="3.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>LAACQBAAAGCAAACAACAAAAAKAIBAAEgAAQAUBAAACAA=</HashCode>
+      <FileName>Model\Domain\Item.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LC_ERP.Repository.Menu">
+    <Position X="7.75" Y="0.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAAAAAABAAACQAAAAAAAAAAQAABAEAAAA=</HashCode>
+      <FileName>Model\Domain\Menu.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LC_ERP.Repository.SaleHeader">
+    <Position X="9.75" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>ACACCAAAAIAAAAAAAAAEEACAQAAIQAABAQAQBAABAAA=</HashCode>
+      <FileName>Model\Domain\SaleHeader.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LC_ERP.Repository.UserPrivilige" Collapsed="true">
+    <Position X="9.75" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAADAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAIA=</HashCode>
+      <FileName>Model\Identity\UserPrivilige.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="LC_ERP.Repository.UserBranch" Collapsed="true">
+    <Position X="7.75" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQDAAAAAAAAAAAAAAAAAAgAAAAAAAgAAAAAAAAAAAA=</HashCode>
+      <FileName>Model\Identity\UserBranch.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

@@ -1,0 +1,55 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.2.32616.157
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ERP", "ERP\ERP.csproj", "{1174059B-E050-4204-8A99-893C77F05789}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ERP.Common", "ERP.Common\ERP.Common.csproj", "{13F270E9-E4AB-4675-AB68-BA7A5F96FA8B}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ERP.Repository", "ERP.Repository\ERP.Repository.csproj", "{07624EFB-5814-447D-B1C7-27266EBF307C}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ERP.Service", "ERP.Service\ERP.Service.csproj", "{B670DB43-7F4E-4AC9-B288-837D69597B08}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ERP.LoggingService", "ERP.LoggingService\ERP.LoggingService.csproj", "{67307496-B891-448F-A787-914DFA5412C0}"
+EndProject
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "ERP.BankReceiver", "ERP.BankReceiver\ERP.BankReceiver.csproj", "{9CC1AFB0-538F-4F31-BF3C-FC9C7F341D9C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1174059B-E050-4204-8A99-893C77F05789}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1174059B-E050-4204-8A99-893C77F05789}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1174059B-E050-4204-8A99-893C77F05789}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1174059B-E050-4204-8A99-893C77F05789}.Release|Any CPU.Build.0 = Release|Any CPU
+		{13F270E9-E4AB-4675-AB68-BA7A5F96FA8B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{13F270E9-E4AB-4675-AB68-BA7A5F96FA8B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{13F270E9-E4AB-4675-AB68-BA7A5F96FA8B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{13F270E9-E4AB-4675-AB68-BA7A5F96FA8B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{07624EFB-5814-447D-B1C7-27266EBF307C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{07624EFB-5814-447D-B1C7-27266EBF307C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{07624EFB-5814-447D-B1C7-27266EBF307C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{07624EFB-5814-447D-B1C7-27266EBF307C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B670DB43-7F4E-4AC9-B288-837D69597B08}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B670DB43-7F4E-4AC9-B288-837D69597B08}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B670DB43-7F4E-4AC9-B288-837D69597B08}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B670DB43-7F4E-4AC9-B288-837D69597B08}.Release|Any CPU.Build.0 = Release|Any CPU
+		{67307496-B891-448F-A787-914DFA5412C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{67307496-B891-448F-A787-914DFA5412C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{67307496-B891-448F-A787-914DFA5412C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{67307496-B891-448F-A787-914DFA5412C0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9CC1AFB0-538F-4F31-BF3C-FC9C7F341D9C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9CC1AFB0-538F-4F31-BF3C-FC9C7F341D9C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9CC1AFB0-538F-4F31-BF3C-FC9C7F341D9C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9CC1AFB0-538F-4F31-BF3C-FC9C7F341D9C}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9D2773ED-DCBA-4270-83E2-C33EC07D13CB}
+	EndGlobalSection
+EndGlobal

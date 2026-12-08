@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    Bank Alfalah QR payment notification receiver. Runs as its own IIS application (own folder,
+    own app pool) nested at /api/BankAlfalah/QRNotification under the main API site, so a
+    deployment of the main ERP never takes the bank's endpoint offline. Uses the same database
+    and the same BankAlfalahQRService as the main ERP - there is one copy of the checks.
+    Setup: see README.md in this folder.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AspNetCoreHostingModel>InProcess</AspNetCoreHostingModel>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Serilog.Extensions.Logging.File" Version="3.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ERP.Service\ERP.Service.csproj" />
+  </ItemGroup>
+
+</Project>

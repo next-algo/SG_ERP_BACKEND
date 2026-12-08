@@ -1,0 +1,6 @@
+appsettings.Production.json
+App_Data/
+Logs/
+bin/
+obj/
+appsettings.Development.json

@@ -1,0 +1,69 @@
+﻿namespace ERP.Repository.OldModel
+{
+    public class Header
+    {
+        public string? tloccod { get; set; }
+        public string? ttrnnum { get; set; }
+        public DateTime? ttrndat { get; set; }
+        public string? ttrntim { get; set; }
+        public string? ttrntyp { get; set; }
+        public string? ttrnyer { get; set; }
+        public string? trefcod { get; set; }
+        public string? ttrnrem { get; set; }
+        public double? ttrntot { get; set; }
+        public string? tempcod { get; set; }
+        public string? tcstnam { get; set; }
+        public string? tadd001 { get; set; }
+        public string? tadd002 { get; set; }
+        public string? tmobnum { get; set; }
+        public string? tDlvChk { get; set; }
+        public string? tChwChk { get; set; }
+        public string? tChqNum { get; set; }
+        public DateOnly? tChqDat { get; set; }
+        public int? tDisAmt { get; set; }
+        public int? tCshRec { get; set; }
+        public int? tInsNum { get; set; }
+        public int? tInsAmt { get; set; }
+        public DateTime? tPrmDat { get; set; }
+        public int? tComAmt { get; set; }
+        public string? tinsCod { get; set; }
+        public int? tCrdChg { get; set; }
+        public string? tDoNum { get; set; }
+        public string? tGstRef { get; set; }
+        public string? tGstInv { get; set; }
+        public string? tTrnSub { get; set; }
+        public string? tissNum { get; set; }
+        public DateTime? tIssDat { get; set; }
+        public string? tunqCod { get; set; }
+        public string? ttrnid { get; set; }
+        public string? tbnkcod { get; set; }
+        public string? tbrvnum { get; set; }
+        public string? tloccod1 { get; set; }
+        public string? tOrdNum { get; set; }
+        public int? tCrtDay { get; set; }
+        public string? tTrnSts { get; set; }
+        public string? tTrnPst { get; set; }
+        public DateTime? tOrdDat { get; set; }
+        public string? tBnkDsc { get; set; }
+        public string? tRefDsc { get; set; }
+        public string? tSlyCod { get; set; }
+        public string? tinvNum { get; set; }
+        public DateTime? tInvDat { get; set; }
+        public int? tCOlAmt { get; set; }
+        public string? tNicNum { get; set; }
+        public string? tNtnNum { get; set; }
+        public string? tStnNum { get; set; }
+        public int? tDlvChg { get; set; }
+        public string? tStrCod { get; set; }
+        public string? tLocCod1 { get; set; }
+        public string? tappusr { get; set; }
+        public DateTime? tappdat { get; set; }
+        public string? tedtusr { get; set; }
+        public DateTime? tedtdat { get; set; }
+        public string? trecsts { get; set; }
+        public int? twlfamt { get; set; }
+        public int? tgrpid { get; set; }
+        public string? tslytyp { get; set; }
+        public string? ttrnsts { get; set; }
+    }
+}
