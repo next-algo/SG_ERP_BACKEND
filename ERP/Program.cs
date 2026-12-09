@@ -564,9 +564,12 @@ app.UseWhen(ctx => !ctx.Request.Path.StartsWithSegments("/iclock"),
 // Use response compression middleware
 app.UseResponseCompression();
 
+// A fresh site has no Resources folder yet; PhysicalFileProvider throws on a missing folder and the app never starts.
+var resourcesPath = Path.Combine(Directory.GetCurrentDirectory(), @"Resources");
+Directory.CreateDirectory(resourcesPath);
 app.UseStaticFiles(new StaticFileOptions()
 {
-    FileProvider = new PhysicalFileProvider(Path.Combine(Directory.GetCurrentDirectory(), @"Resources")),
+    FileProvider = new PhysicalFileProvider(resourcesPath),
     RequestPath = new PathString("/Resources")
 });
 
