@@ -437,33 +437,14 @@ builder.Services.AddAuthentication(x =>
 builder.Services.AddCors(o => o.AddPolicy("MyPolicy", builder =>
 {
     builder.WithOrigins(
-        "http://localhost:59508",
         "http://localhost:4200",
         "http://localhost:4201",
         "http://localhost:4202",
         "http://localhost:4203",
         "http://localhost:4204",
         "http://localhost:4205",
-        "http://localhost:62617",
-
-        "http://localhost:62617",
-
-        "http://10.1.0.8:8000",
-
-        "http://116.58.42.115:8071",
-
-        "http://116.58.42.117",
-        "http://116.58.42.117:8086",
-
-        "http://110.39.161.237:8086",
-
-
-
-
-
-
-        "http://65.2.136.181:5001",
-        "http://157.90.147.20:9002")
+        "http://135.181.14.138:9060",//LIVE  (SG_FRONTEND)
+        "http://135.181.14.138:5044")//TEST  (SG_FRONTEND_TEST)
 
     .AllowAnyMethod()
     .AllowAnyHeader()
