@@ -4096,8 +4096,10 @@ namespace ERP.Repository.Repository
 
         public async Task<Header> Insert(Header Entity)
         {
-            var _isSerialNumberAllowed = await _dbContext.GlobalVariables.FirstOrDefaultAsync(x => x.Key == SERIAL_NUMBER.IS_SERIAL_NO_ALLOWED_IN_SYSTEM);
-            var _isSerialNumberRestricted = await _dbContext.GlobalVariables.FirstOrDefaultAsync(x => x.Key == SERIAL_NUMBER.IS_SERIAL_NO_RESTRICTED_IN_SYSTEM);
+            var _isSerialNumberAllowed = await _dbContext.GlobalVariables.FirstOrDefaultAsync(x => x.Key == SERIAL_NUMBER.IS_SERIAL_NO_ALLOWED_IN_SYSTEM)
+                ?? new GlobalVariable { Value = SERIAL_NUMBER.NO };
+            var _isSerialNumberRestricted = await _dbContext.GlobalVariables.FirstOrDefaultAsync(x => x.Key == SERIAL_NUMBER.IS_SERIAL_NO_RESTRICTED_IN_SYSTEM)
+                ?? new GlobalVariable { Value = SERIAL_NUMBER.NO };
 
             Entity.TransactionYear = _FinancialYear.GetCurrentFinancialYearFromDate(Entity.TransactionDate);
 
@@ -4981,8 +4983,10 @@ namespace ERP.Repository.Repository
 
         public async Task<Header> Update(Header Entity)
         {
-            var _isSerialNumberAllowed = await _dbContext.GlobalVariables.FirstOrDefaultAsync(x => x.Key == SERIAL_NUMBER.IS_SERIAL_NO_ALLOWED_IN_SYSTEM);
-            var _isSerialNumberRestricted = await _dbContext.GlobalVariables.FirstOrDefaultAsync(x => x.Key == SERIAL_NUMBER.IS_SERIAL_NO_RESTRICTED_IN_SYSTEM);
+            var _isSerialNumberAllowed = await _dbContext.GlobalVariables.FirstOrDefaultAsync(x => x.Key == SERIAL_NUMBER.IS_SERIAL_NO_ALLOWED_IN_SYSTEM)
+                ?? new GlobalVariable { Value = SERIAL_NUMBER.NO };
+            var _isSerialNumberRestricted = await _dbContext.GlobalVariables.FirstOrDefaultAsync(x => x.Key == SERIAL_NUMBER.IS_SERIAL_NO_RESTRICTED_IN_SYSTEM)
+                ?? new GlobalVariable { Value = SERIAL_NUMBER.NO };
             var _serialNumberImplementationDateValue = await _dbContext.GlobalVariables.FirstOrDefaultAsync(x => x.Key == SERIAL_NUMBER.SERIAL_NO_IMPLEMENTATION_DATE);
 
             DateTime _serialNumberImplementationDate = DateTime.MinValue;
