@@ -25,6 +25,10 @@ namespace ERP.Repository.Repository
             _knsDbContext = kNSDbContext;
         }
 
+        //MC / MMK / KNS databases are optional - when the connection string is blank in appsettings their stock is skipped
+        private static bool IsConfigured(Microsoft.EntityFrameworkCore.DbContext externalDb)
+            => !string.IsNullOrWhiteSpace(externalDb.Database.GetConnectionString());
+
         #region FINANCIAL YEAR CLOSING - HEAD OFFICE STOCK GD WISE
         public async Task<List<Transaction>> GetHeadOfficeStockItemAndGDWise(ItemFilterVM salesFilter)
         {
@@ -1456,7 +1460,7 @@ namespace ERP.Repository.Repository
                 .ToDictionaryAsync(x => x.ItemCode.Trim());
 
             //Find Stock for Modern Center
-            var _modernCenterStock = await _mcDbContext.Transactions
+            var _modernCenterStock = !IsConfigured(_mcDbContext) ? new Dictionary<string, ItemVM>() : await _mcDbContext.Transactions
                 .FromDate(queryParameters.FinancialYear)
                 .Where(x => x.CompanyCode == Common.Constants.HEADOFFICE && _requiredItems.Select(q => q.ItemCode).Contains(x.ItemCode) && x.Store.Stock == true && x.TransactionStatus != TransactionStatus.PENDING)
                 .GroupBy(x => new { x.ItemCode })
@@ -1469,7 +1473,7 @@ namespace ERP.Repository.Repository
                 .ToDictionaryAsync(x => x.ItemCode.Trim());
 
             //Find Stock for MMK
-            var _mmkStock = await _mmkDbContext.Transactions
+            var _mmkStock = !IsConfigured(_mmkDbContext) ? new Dictionary<string, ItemVM>() : await _mmkDbContext.Transactions
                 .FromDate(queryParameters.FinancialYear)
                 .Where(x => x.CompanyCode == Common.Constants.HEADOFFICE && _requiredItems.Select(q => q.ItemCode).Contains(x.ItemCode) && x.Store.Stock == true && x.TransactionStatus != TransactionStatus.PENDING)
                 .GroupBy(x => new { x.ItemCode })
@@ -1482,7 +1486,7 @@ namespace ERP.Repository.Repository
                 .ToDictionaryAsync(x => x.ItemCode.Trim());
 
             //Find Stock for KNS
-            var _knsStock = await _knsDbContext.Transactions
+            var _knsStock = !IsConfigured(_knsDbContext) ? new Dictionary<string, ItemVM>() : await _knsDbContext.Transactions
                 .FromDate(queryParameters.FinancialYear)
                 .Where(x => x.CompanyCode == Common.Constants.HEADOFFICE && _requiredItems.Select(q => q.ItemCode).Contains(x.ItemCode) && x.Store.Stock == true && x.TransactionStatus != TransactionStatus.PENDING)
                 .GroupBy(x => new { x.ItemCode })
@@ -1667,7 +1671,7 @@ namespace ERP.Repository.Repository
                 .ToDictionaryAsync(x => x.ItemCode.Trim());
 
             //Find Stock for Modern Center
-            var _modernCenterStock = await _mcDbContext.Transactions
+            var _modernCenterStock = !IsConfigured(_mcDbContext) ? new Dictionary<string, ItemVM>() : await _mcDbContext.Transactions
                 .FromDate(queryParameters.FinancialYear)
                 .Where(x => x.CompanyCode == Common.Constants.HEADOFFICE && _requiredItems.Select(q => q.ItemCode).Contains(x.ItemCode) && x.Store.Stock == true && x.TransactionStatus != TransactionStatus.PENDING)
                 .GroupBy(x => new { x.ItemCode })
@@ -1680,7 +1684,7 @@ namespace ERP.Repository.Repository
                 .ToDictionaryAsync(x => x.ItemCode.Trim());
 
             //Find Stock for MMK
-            var _mmkStock = await _mmkDbContext.Transactions
+            var _mmkStock = !IsConfigured(_mmkDbContext) ? new Dictionary<string, ItemVM>() : await _mmkDbContext.Transactions
                 .FromDate(queryParameters.FinancialYear)
                 .Where(x => x.CompanyCode == Common.Constants.HEADOFFICE && _requiredItems.Select(q => q.ItemCode).Contains(x.ItemCode) && x.Store.Stock == true && x.TransactionStatus != TransactionStatus.PENDING)
                 .GroupBy(x => new { x.ItemCode })
@@ -1693,7 +1697,7 @@ namespace ERP.Repository.Repository
                 .ToDictionaryAsync(x => x.ItemCode.Trim());
 
             //Find Stock for KNS
-            var _knsStock = await _knsDbContext.Transactions
+            var _knsStock = !IsConfigured(_knsDbContext) ? new Dictionary<string, ItemVM>() : await _knsDbContext.Transactions
                 .FromDate(queryParameters.FinancialYear)
                 .Where(x => x.CompanyCode == Common.Constants.HEADOFFICE && _requiredItems.Select(q => q.ItemCode).Contains(x.ItemCode) && x.Store.Stock == true && x.TransactionStatus != TransactionStatus.PENDING)
                 .GroupBy(x => new { x.ItemCode })
