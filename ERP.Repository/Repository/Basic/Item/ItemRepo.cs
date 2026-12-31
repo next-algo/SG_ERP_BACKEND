@@ -355,13 +355,16 @@ namespace ERP.Repository.Repository
                 .OrderBy(x => x.ItemCode)
                 .ToListAsync();
         }
-        public async Task StockChecking(Dictionary<string, ItemStockCheckingVM> itemList, string branchCode)
+        public async Task StockChecking(Dictionary<string, ItemStockCheckingVM> itemList, string branchCode, DateTime transactionDate)
         {
+            //Stock of the document's own financial year, a past year document must not be checked against the current year
+            var _financialYear = _FinancialYear.GetCurrentFinancialYearFromDate(transactionDate);
+
             if (branchCode == Constants.HEADOFFICE)
             {
                 //Find Stock
                 var _itemStock = await _dbContext.Transactions
-                    .FromDate(_FinancialYear.GetCurrentFinancialYear())
+                    .FromDate(_financialYear)
                     .Where(x => x.CompanyCode == Common.Constants.HEADOFFICE && itemList.Values.Select(q => q.ItemCode).Contains(x.ItemCode) && x.TransactionStatus != TransactionStatus.PENDING)
                     .GroupBy(x => new { x.ItemCode, x.StoreCode })
                     .Select(x => new
@@ -390,7 +393,7 @@ namespace ERP.Repository.Repository
             {
                 //Find Stock Branch
                 var _itemStockBranch = await _dbContext.Transactions
-                    .FromDate(_FinancialYear.GetCurrentFinancialYear())
+                    .FromDate(_financialYear)
                     .Where(x => x.CompanyCode == branchCode && itemList.Values.Select(q => q.ItemCode).Contains(x.ItemCode) && x.TransactionStatus != TransactionStatus.PENDING)
                     .GroupBy(x => new { x.ItemCode })
                     .Select(x => new ItemVM

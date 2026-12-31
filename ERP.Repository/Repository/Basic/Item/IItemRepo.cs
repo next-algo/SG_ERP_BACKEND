@@ -19,7 +19,7 @@ namespace ERP.Repository.Repository
         public Task<Dictionary<string, Item>> GetItemsDictionary(string companyCode, string categoryCode, bool isRequiredActive, string itemType);
         public Task<Dictionary<string, Item>> GetItemsDictionary(List<string?> requiredItems);
         public Task<Dictionary<string, Item>> GetItemsDictionaryWithStock(List<string> requiredItems);
-        public Task StockChecking(Dictionary<string, ItemStockCheckingVM> itemList, string branchCode);
+        public Task StockChecking(Dictionary<string, ItemStockCheckingVM> itemList, string branchCode, DateTime transactionDate);
         public Task<int> InsertOrUpdate(Item item);
         public Task<double> CalculateItemOpeningBalanceOfBranch(DateTime To, string BranchCode, string StoreCode, string ItemCode, string FinancialYear);
         public Task<List<dynamic>> GetAllWithBranchVisibility(QueryParameters queryParameters);

@@ -1378,7 +1378,7 @@ namespace ERP.Service.Services
                 })
                 .ToDictionary(x => x.ItemCode + x.StoreCode);
 
-            await _itemRepo.StockChecking(_stockEntities, Entity.BranchCode);
+            await _itemRepo.StockChecking(_stockEntities, Entity.BranchCode, Entity.TransactionDate);
 
             var _Entity = _mapper.Map<Header>(Entity);
 
@@ -2499,7 +2499,7 @@ namespace ERP.Service.Services
                 })
                 .ToDictionary(x => x.ItemCode + x.StoreCode);
 
-            await _itemRepo.StockChecking(_stockEntities, Entity.BranchCode);
+            await _itemRepo.StockChecking(_stockEntities, Entity.BranchCode, Entity.TransactionDate);
 
             var _result = _mapper.Map<HeadOfficeItemIssueHeaderVM>(await _headerRepo.Insert(_Entity));
 
@@ -2884,7 +2884,7 @@ namespace ERP.Service.Services
                 })
                 .ToDictionary(x => x.ItemCode + x.StoreCode);
 
-            await _itemRepo.StockChecking(_stockEntities, Entity.BranchCode);
+            await _itemRepo.StockChecking(_stockEntities, Entity.BranchCode, Entity.TransactionDate);
 
             #region MRP CHECKING
 
