@@ -2353,6 +2353,12 @@ namespace ERP.Service.Services
         }
         #endregion
 
+        /// <summary>Head Office Sale / Issue rate checks are on unless the setting is explicitly "N".</summary>
+        private async Task<bool> IsHeadOfficeSaleRateCheckEnabled()
+        {
+            return await _externalSystemRepo.GetKeyValue(Constants.IS_HO_SALE_RATE_CHECK_ENABLED_KEY) != Constants.NO;
+        }
+
         #region HEADOFFICE ITEM ISSUE METHODS
         public async Task<HeadOfficeItemIssueHeaderVM?> InsertHeadOfficeItemIssue(HeadOfficeItemIssueHeaderVM Entity)
         {
@@ -2366,6 +2372,8 @@ namespace ERP.Service.Services
             var _itemDictionary = await _itemRepo.GetItemsDictionary(Entity.Transactions.Select(x => x.ItemCode).Distinct().ToList());
 
             #region Rate Updation
+            var _isRateCheckEnabled = await IsHeadOfficeSaleRateCheckEnabled();
+
             foreach (var item in Entity.Transactions)
             {
                 if (!_itemDictionary.ContainsKey(item.ItemCode))
@@ -2373,13 +2381,16 @@ namespace ERP.Service.Services
 
                 var requiredItem = _itemDictionary[item.ItemCode];
 
-                if (item.SalemanRate == 0 || item.SalemanRate == null)
+                var _isSalemanRateMissing = item.SalemanRate == 0 || item.SalemanRate == null;
+
+                if (_isSalemanRateMissing && _isRateCheckEnabled)
                 {
                     throw new Exception($"Cannot save this transaction because SM Rate is zero of Item {item.ItemCode}!");
                 }
 
                 //It will run for both Inv / Dmd
-                if (requiredItem.SalemanRate != item.SalemanRate)
+                //A line saved without an SM rate (checks off) has no price history to look up
+                if (!_isSalemanRateMissing && requiredItem.SalemanRate != item.SalemanRate)
                 {
                     var _previousRate = await _priceChangeRepo.GetItemPriceListByItemCode(item.ItemCode, item.SalemanRate, Entity.TransactionDate);
                     item.PurchaseRate = _previousRate.PurchaseRate;
@@ -2882,11 +2893,15 @@ namespace ERP.Service.Services
                 throw new Exception("Item Count can not be Zero!");
 
             var _itemDictionary = await _itemRepo.GetItemsDictionary(itemCodeList);
+            var _isRateCheckEnabled = await IsHeadOfficeSaleRateCheckEnabled();
 
             foreach (var item in Entity.Transactions)
             {
                 if (!_itemDictionary.ContainsKey(item.ItemCode))
                     throw new Exception($"Item {item.ItemCode} Not Found!");
+
+                if (!_isRateCheckEnabled)
+                    continue;
 
                 if (_itemDictionary[item.ItemCode].RetailRate != item.RetailRate && (item.RetailRate != item.SaleRate))
                 {

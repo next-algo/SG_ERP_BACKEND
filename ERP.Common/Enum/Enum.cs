@@ -401,6 +401,16 @@ namespace ERP.Common
 
 
         public const string IS_ENABLE_TO_UPDATE_PURCHASE_RATE_BY_COST_SHEET_KEY = "IS_ENABLE_TO_UPDATE_PURCHASE_RATE_BY_COST_SHEET";
+        /// <summary>GlobalVariables key: "N" = Head Office Sale / Issue save without SM, MRP, Actual and Purchase rate checks. Missing or "Y" = checks on.</summary>
+        public const string IS_HO_SALE_RATE_CHECK_ENABLED_KEY = "IS_HO_SALE_RATE_CHECK_ENABLED";
+        /// <summary>GlobalVariables key: holds the screen watermark switch (User Security Center), among others.</summary>
+        public const string UTILITIES_SETTINGS_KEY = "UTILITIES_SETTINGS";
+        /// <summary>GlobalVariables keys only an Admin / Super Admin may change.</summary>
+        public static readonly HashSet<string> ADMIN_ONLY_SETTING_KEYS = new(StringComparer.OrdinalIgnoreCase)
+        {
+            UTILITIES_SETTINGS_KEY,
+            IS_HO_SALE_RATE_CHECK_ENABLED_KEY,
+        };
         public const string YES = "Y";
         public const string NO = "N";
         public const string BRANCH_WISE = "B";

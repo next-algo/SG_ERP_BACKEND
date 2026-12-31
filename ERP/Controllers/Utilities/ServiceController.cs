@@ -162,8 +162,7 @@ namespace ERP.Controllers.Utilities
                 if (BAFL_QR.IsProtectedKey(Object.Key)) return BadRequest(new { message = "Change this in Global Settings → Bank Alfalah QR." });
                 if (UserSecurity.IsProtectedKey(Object.Key)) return BadRequest(new { message = "Change this in User Management → User Security Center → Settings." });
 
-                // Holds the screen watermark switch (User Security Center) — only an admin may change it.
-                if (string.Equals(Object.Key, "UTILITIES_SETTINGS", StringComparison.OrdinalIgnoreCase))
+                if (Constants.ADMIN_ONLY_SETTING_KEYS.Contains(Object.Key))
                 {
                     var _role = HttpContext.Request.Headers["Authorization"].ToString().Replace("Bearer ", "").CheckJWTToken().UserRole;
                     if (_role != Roles.Admin && _role != Roles.SuperAdmin)
